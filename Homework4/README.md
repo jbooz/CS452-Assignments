@@ -1,4 +1,4 @@
-# Homework #3: Execution Integrity and Do Process
+# Homework #4: Whack-a-Mole and Race Conditions
 
 * Author: Jonathan Boozel
 * Class: CS452 Section #2
@@ -6,28 +6,24 @@
 
 ## Overview
 
-The goal of this program is to implement my own working shell in C. The shell is capable of parsing 
-command lines, managing execution paths, executing shell builtins (`pwd`, `cd`, `exit`, `history`), 
-supporting standard input/output redirection (`<`, `>`), and handling command sequences and pipelines.
-
-The custom test suite that I have built is used to verify the correctness of the shell's parsing,
-builtin handling, and execution logic.
+This program simulates a multi-threaded Whack-a-Mole game using POSIX threads and the FLTK graphics library (with optional text mode when `DISPLAY` is unset or empty). Producer threads create moles and insert them into a thread-safe bounded queue built on top of the double-ended queue, while consumer threads retrieve moles from the queue and whack them.
 
 ## Steps to Compile
 
 To properly compile this program, you must first ensure that you have opened a terminal
 that is running within the source files directory. 
-* To build the shell program, type **`make`** into the command line.
-* To run the regression test suite, type **`make test`**.
-* To check for memory leaks, type **`make valgrind`**.
-* To clean up compiled binaries and object files, type **`make clean`**.
+* To build `./wam`, type **`make`** into the command line.
+* To run in text mode without an X11 display, type **`DISPLAY= ./wam`** into the command line.
+* To run with Valgrind and suppress FLTK, use `vg` suppression script against `./wam` by typing **`./vg`** into the command line.
+* To remove compiled binaries, object files, and `.d` files, type **`make clean`** into the command line.
 
 ## Results 
 
-After running 'make test', all test cases passed successfully, confirming that command execution,
-redirection, sequences, and builtins behave as intended.
+After running 'DISPLAY= ./wam', the program seems to run as expected and displays the correct text output
+within the terminal. The threads are working as intended and there's nothing that seems to be broken or
+works incorrectly.
 
-Running the program through Valgrind confirmed that it has zero definite memory leaks, with any remaining 
-allocated blocks consisting solely of standard reachable memory from the GNU Readline library.
+Running the program through the Valgrind command './vg' confirmed that it has zero definite memory leaks, and the remaining
+allocated memory that is marked as "reachable" is suppressed via the valgrind command.
 
 ----------
